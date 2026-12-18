@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YAHYA 3AC Maroc | منصة الثالثة إعدادي</title>
+<style>
+:root{--navy:#102d50;--blue:#1769aa;--sky:#eaf4ff;--ink:#172b42;--muted:#64748b;--bg:#f5f8fc;--white:#fff;--line:#e3eaf2;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#102d50,#1769aa);color:white;padding:18px max(5%,calc((100% - 1120px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:23px;font-weight:800;letter-spacing:.3px}.brand span{color:#8fd3ff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}button,.navbtn{border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+nav button{background:#ffffff1c;color:white}nav button:hover,nav button.active{background:white;color:var(--navy)}
+.lang{background:#fff;color:var(--navy);font-weight:bold}.hero{max-width:1120px;margin:26px auto 0;padding:10px 5% 35px}
+.hero h1{font-size:clamp(28px,5vw,45px);line-height:1.25;margin:10px 0}.hero p{color:#e0efff;max-width:650px}
+main{max-width:1120px;margin:25px auto;padding:0 5%}.welcome{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #153a5b0b}
+h2{margin:0 0 15px;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0 28px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:right;box-shadow:0 5px 18px #153a5b08}
+.card h3{margin:5px 0;color:var(--navy)}.emoji{font-size:27px}.muted{color:var(--muted);font-size:14px}
+.card button,.primary{background:var(--blue);color:white;margin-top:8px}.card button:hover,.primary:hover{background:var(--navy)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.tools input,.tools select{padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;flex:1;min-width:180px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;display:none}.panel.show{display:block}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{display:inline-block;background:var(--sky);color:var(--blue);padding:3px 9px;border-radius:20px;font-size:12px}
+footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:13px}
+[dir=ltr] .card{text-align:left}
+@media(max-width:600px){header{padding:15px 5%}.hero{margin-top:10px}.brand{font-size:19px}nav button{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">YAHYA <span>3AC</span> Maroc</div><button class="lang" id="langBtn">Français</button></div>
+ <nav id="nav">
+  <button class="active" data-view="home" data-ar="الرئيسية" data-fr="Accueil">الرئيسية</button>
+  <button data-view="courses" data-ar="الدروس" data-fr="Cours">الدروس</button>
+  <button data-view="exercises" data-ar="التمارين" data-fr="Exercices">التمارين</button>
+  <button data-view="tests" data-ar="الفروض والامتحانات" data-fr="Contrôles & examens">الفروض والامتحانات</button>
+  <button data-view="quiz" data-ar="اختبر نفسك" data-fr="Quiz">اختبر نفسك</button>
+ </nav>
+ <section class="hero"><span class="tag" style="background:#ffffff24;color:white">منصة تعليمية مجانية · Plateforme gratuite</span>
+  <h1 id="heroTitle">طريقك نحو النجاح في الثالثة إعدادي 🎓</h1>
+  <p id="heroText">دروس، تمارين، فروض وامتحانات جهوية لمساعدتك على المراجعة والاستعداد الجيد.</p>
+ </section>
+</header>
+<main>
+ <section id="home" class="view show">
+  <div class="welcome"><h2 id="welcomeTitle">مرحبا بك في منصتك الدراسية!</h2><div id="welcomeText">اختَر المادة التي تريد مراجعتها، وابنِ طريقك نحو النجاح خطوة بخطوة.</div></div>
+  <h2 id="subjectsTitle" style="margin-top:25px">المواد الدراسية</h2><div class="grid" id="subjectGrid"></div>
+ </section>
+ <section id="courses" class="view"><h2 id="coursesTitle">الدروس حسب المواد</h2><div class="tools"><input id="courseSearch" placeholder="ابحث عن مادة أو درس..."></div><div id="courseList" class="grid"></div></section>
+ <section id="exercises" class="view"><h2 id="exTitle">تمارين للتدريب</h2><div class="grid" id="exerciseList"></div></section>
+ <section id="tests" class="view"><h2 id="testsTitle">الفروض والامتحانات</h2><div class="welcome" id="testsInfo">ستجد هنا نماذج للمراجعة. أضف ملفات PDF وروابط التصحيح الخاصة بمؤسستك عند توفرها.</div><div class="grid" id="testList"></div></section>
+ <section id="quiz" class="view"><h2 id="quizTitle">اختبر نفسك</h2><div class="panel show"><p id="qText">ما ناتج 3 × 4 ؟</p><div id="answers"></div><p id="feedback" aria-live="polite"></p><button class="primary" id="nextQ">السؤال التالي</button></div></section>
+ <section id="detail" class="panel"><button id="backBtn">← رجوع</button><h2 id="detailTitle"></h2><p id="detailBody"></p><p class="muted" id="detailNote">محتوى تجريبي قابل للإضافة والتطوير.</p></section>
+</main>
+<footer>© 2026 YAHYA 3AC Maroc · بالتوفيق لجميع التلاميذ 🇲🇦</footer>
+<script>
+const subjects=[
+ {icon:"📐",ar:"الرياضيات",fr:"Mathématiques",lessons:["الأعداد الحقيقية","القوى والجذور","الهندسة: فيثاغورس","الدوال الخطية"],ex:"عمليات حسابية ومعادلات وهندسة."},
+ {icon:"🔬",ar:"الفيزياء والكيمياء",fr:"Physique-Chimie",lessons:["الكهرباء","الميكانيك","المادة والتحولات الكيميائية"],ex:"تمارين حول الدارات الكهربائية والتحولات."},
+ {icon:"🧬",ar:"علوم الحياة والأرض",fr:"SVT",lessons:["التغذية","التنفس","التوازن الطبيعي"],ex:"أسئلة حول وظائف الجسم والبيئة."},
+ {icon:"📖",ar:"اللغة العربية",fr:"Arabe",lessons:["القراءة","الدرس اللغوي","التعبير والإنشاء"],ex:"فهم النصوص والتراكيب والتعبير."},
+ {icon:"🇫🇷",ar:"اللغة الفرنسية",fr:"Français",lessons:["Grammaire","Conjugaison","Production écrite"],ex:"Exercices de grammaire et rédaction."},
+ {icon:"🌍",ar:"الاجتماعيات",fr:"Histoire-Géo-Éducation civique",lessons:["التاريخ","الجغرافيا","التربية على المواطنة"],ex:"وثائق وأسئلة في التاريخ والجغرافيا."},
+ {icon:"☪️",ar:"التربية الإسلامية",fr:"Éducation islamique",lessons:["العقيدة","العبادات","السيرة والأخلاق"],ex:"أسئلة لفهم الدروس والقيم."},
+ {icon:"💻",ar:"المعلوميات",fr:"Informatique",lessons:["معالجة النصوص","الخوارزميات","الإنترنت"],ex:"تطبيقات ومفاهيم رقمية."}
+];
+let lang="ar",q=0;
+const quiz=[{ar:"ما ناتج 3 × 4 ؟",fr:"Combien font 3 × 4 ?",a:["7","12","14"],correct:1,why:"3 × 4 = 12"},{ar:"ما وحدة قياس شدة التيار الكهربائي؟",fr:"Quelle est l’unité de l’intensité du courant ?",a:["الفولت / Volt","الأمبير / Ampère","الأوم / Ohm"],correct:1,why:"وحدة شدة التيار هي الأمبير (A)."}];
+const t=(ar,fr)=>lang==="ar"?ar:fr;
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("langBtn").textContent=t("Français","العربية");
+ document.querySelectorAll("#nav button").forEach(b=>b.textContent=b.dataset[lang]);
+ document.getElementById("heroTitle").textContent=t("طريقك نحو النجاح في الثالثة إعدادي 🎓","Your path to success in 9th grade 🎓");
+ document.getElementById("heroText").textContent=t("دروس، تمارين، فروض وامتحانات جهوية لمساعدتك على المراجعة والاستعداد الجيد.","Cours, exercices, contrôles et examens régionaux pour bien préparer tes études.");
+ document.getElementById("welcomeTitle").textContent=t("مرحبا بك في منصتك الدراسية!","Bienvenue sur ta plateforme scolaire !");
+ document.getElementById("welcomeText").textContent=t("اختَر المادة التي تريد مراجعتها، وابنِ طريقك نحو النجاح خطوة بخطوة.","Choisis une matière et avance vers la réussite étape par étape.");
+ document.getElementById("subjectsTitle").textContent=t("المواد الدراسية","Matières scolaires");
+ document.getElementById("coursesTitle").textContent=t("الدروس حسب المواد","Cours par matière");
+ document.getElementById("exTitle").textContent=t("تمارين للتدريب","Exercices d'entraînement");
+ document.getElementById("testsTitle").textContent=t("الفروض والامتحانات","Contrôles et examens");
+ document.getElementById("testsInfo").textContent=t("ستجد هنا نماذج للمراجعة. أضف ملفات PDF وروابط التصحيح الخاصة بمؤسستك عند توفرها.","Tu trouveras ici des modèles de révision. Ajoute les PDF et corrigés de ton établissement lorsqu'ils seront disponibles.");
+ document.getElementById("quizTitle").textContent=t("اختبر نفسك","Teste tes connaissances");
+ document.getElementById("courseSearch").placeholder=t("ابحث عن مادة أو درس...","Rechercher une matière ou un cours...");
+ document.getElementById("backBtn").textContent=t("← رجوع","← Retour");
+ document.getElementById("subjectGrid").innerHTML=subjects.map((s,i)=>`<article class="card"><div class="emoji">${s.icon}</div><h3>${s[lang]}</h3><div class="muted">${s.lessons.length} ${t("محاور للمراجعة","chapitres à réviser")}</div><button onclick="openSubject(${i})">${t("اكتشف الدروس","Voir les cours")}</button></article>`).join("");
+ document.getElementById("courseList").innerHTML=subjects.map((s,i)=>`<article class="card"><h3>${s.icon} ${s[lang]}</h3>${s.lessons.map(l=>`<div class="item">${l}</div>`).join("")}</article>`).join("");
+ document.getElementById("exerciseList").innerHTML=subjects.map(s=>`<article class="card"><h3>${s.icon} ${s[lang]}</h3><p class="muted">${s.ex}</p><span class="tag">${t("تدريب","Entraînement")}</span></article>`).join("");
+ document.getElementById("testList").innerHTML=["الرياضيات","الفرنسية","الفيزياء والكيمياء","الاجتماعيات"].map((s,i)=>`<article class="card"><h3>📝 ${lang==="ar"?"نماذج "+s:"Modèles : "+["Mathématiques","Français","Physique-Chimie","Histoire-Géo"][i]}</h3><p class="muted">${t("نموذج للمراجعة والتحضير","Modèle de révision et de préparation")}</p><span class="tag">${t("محتوى يحتاج إلى الإضافة","Contenu à ajouter")}</span></article>`).join("");
+ showQuestion();
+}
+function openSubject(i){const s=subjects[i];document.querySelectorAll(".view").forEach(x=>x.style.display="none");let d=document.getElementById("detail");d.classList.add("show");d.style.display="block";document.getElementById("detailTitle").textContent=s.icon+" "+s[lang];document.getElementById("detailBody").innerHTML=s.lessons.map(x=>"• "+x).join("<br>");document.getElementById("detailNote").textContent=t("هذه عناوين مقترحة؛ يمكن إضافة شرح الدروس والملفات والتمارين لاحقاً.","Voici des thèmes proposés. Les explications, fichiers et exercices pourront être ajoutés ensuite.");}
+function showQuestion(){let x=quiz[q%quiz.length];document.getElementById("qText").textContent=lang==="ar"?x.ar:x.fr;document.getElementById("answers").innerHTML=x.a.map((a,i)=>`<button class="card" style="display:block;width:100%;margin:7px 0;text-align:inherit" onclick="answer(${i})">${a}</button>`).join("");document.getElementById("feedback").textContent="";}
+function answer(i){let x=quiz[q%quiz.length];document.getElementById("feedback").textContent=i===x.correct?t("صحيح! أحسنت 🎉","Correct ! Bravo 🎉"):t("ليست الإجابة الصحيحة. "+x.why,"Pas tout à fait. "+x.why);}
+document.getElementById("nextQ").onclick=()=>{q++;showQuestion()};document.getElementById("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";render();};
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".view").forEach(x=>x.style.display="none");document.getElementById("detail").style.display="none";document.getElementById(b.dataset.view).style.display="block";});
+document.getElementById("backBtn").onclick=()=>{document.getElementById("detail").style.display="none";document.getElementById("home").style.display="block";};
+document.getElementById("courseSearch").oninput=e=>{let v=e.target.value.toLowerCase();document.querySelectorAll("#courseList .card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v)?"block":"none");};
+render();
+</script>
+</body></html>
